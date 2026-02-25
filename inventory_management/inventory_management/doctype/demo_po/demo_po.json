@@ -1,0 +1,1067 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-02-11 11:57:53.587346",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_dpad",
+  "title",
+  "series",
+  "supplier",
+  "supplier_name",
+  "order_confirmation_no",
+  "order_confirmation_date",
+  "get_items_from_open_material_requests",
+  "column_break_uqnb",
+  "date",
+  "required_by",
+  "column_break_mdqz",
+  "company",
+  "apply_tax_withholding_amount",
+  "tax_withholding_category",
+  "is_subcontracted",
+  "has_unit_price_items",
+  "supplier_warehouse",
+  "accounting_dimensions_section",
+  "cost_center",
+  "column_break_lomz",
+  "project",
+  "currency_and_price_list_section",
+  "currency",
+  "exchange_rate",
+  "column_break_mcxc",
+  "price_list",
+  "price_list_currency",
+  "price_list_exchange_rate",
+  "ignore_pricing_rule",
+  "section_break_ueiy",
+  "scan_barcode",
+  "last_scanned_warehouse",
+  "column_break_cwig",
+  "set_from_warehouse",
+  "set_target_warehouse",
+  "section_break_tzpt",
+  "items",
+  "section_break_wymg",
+  "total_quantity",
+  "total_net_weight",
+  "column_break_xvwk",
+  "total_company_currency",
+  "net_total_company_currency",
+  "column_break_hmzy",
+  "total",
+  "net_total",
+  "tax_withholding_net_total",
+  "base_tax_withholding_net_total",
+  "amended_from",
+  "pricing_rules_section",
+  "purchase_order_pricing_rule",
+  "raw_materials_supplied_section",
+  "set_reserve_warehouse",
+  "supplied_items",
+  "taxes_and_charges_section",
+  "tax_category",
+  "purchase_taxes_and_charges_template",
+  "column_break_rlka",
+  "shipping_rule",
+  "column_break_kigj",
+  "incoterm",
+  "named_place",
+  "section_break_yguh",
+  "purchase_taxes_and_charges",
+  "section_break_hsln",
+  "taxes_and_charges_added_company_currency",
+  "taxes_and_charges_deducted_company_currency",
+  "total_taxes_and_charges_company_currency",
+  "column_break_cdra",
+  "taxes_and_charges_added",
+  "taxes_and_charges_deducted",
+  "total_taxes_and_charges",
+  "section_break_wcnv",
+  "grand_total_company_currency",
+  "rounding_adjustment_company_currency",
+  "in_words_company_currency",
+  "rounded_total_company_currency",
+  "column_break_gmqr",
+  "grand_total",
+  "rounding_adjustment",
+  "rounded_total",
+  "disable_rounded_total",
+  "in_words",
+  "advance_paid",
+  "section_break_lozx",
+  "apply_additional_discount_on",
+  "additional_discount_amount_company_currency",
+  "column_break_cyll",
+  "additional_discount_percentage",
+  "additional_discount_amount",
+  "tax_breakup_section",
+  "taxes_and_charges_calculation",
+  "address__contact_tab",
+  "supplier_address_section",
+  "supplier_address",
+  "supplier_address_details",
+  "column_break_cxqe",
+  "supplier_contact",
+  "contact_name",
+  "contact_mobile_no",
+  "contact_email",
+  "shipping_address_section",
+  "dispatch_address",
+  "dispatch_address_details",
+  "column_break_qadf",
+  "shipping_address",
+  "shipping_address_details",
+  "company_billing_address_section",
+  "company_billing_address",
+  "column_break_kgqq",
+  "billing_address_details",
+  "tab_3_tab",
+  "customer",
+  "customer_name",
+  "column_break_zvuq",
+  "customer_contact",
+  "customer_mobile_no",
+  "customer_contact_email",
+  "terms_tab",
+  "payment_terms_section",
+  "payment_terms_template",
+  "payment_schedule",
+  "terms_and_conditions_section",
+  "terms",
+  "terms_and_conditions",
+  "tab_5_tab",
+  "order_status_section",
+  "status",
+  "column_break_bvhx",
+  "_billed",
+  "_received",
+  "printing_setting_section",
+  "letter_head",
+  "group_same_items",
+  "column_break_rjdu",
+  "print_heading",
+  "print_language",
+  "auto_repeat_section",
+  "from_date",
+  "to_date",
+  "column_break_kadd",
+  "auto_repeat",
+  "update_auto_repeat_reference",
+  "additional_info_section",
+  "is_internal_supplier",
+  "represents_company",
+  "supplier_quotation",
+  "column_break_xglr",
+  "party_account_currency",
+  "inter_company_order_reference",
+  "is_old_subcontracting_flow",
+  "connections_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_dpad",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "{supplier_name}",
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Title",
+   "no_copy": 1,
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "series",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Series",
+   "options": "PUR-ORD-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Supplier",
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.order_confirmation_no",
+   "fieldname": "order_confirmation_no",
+   "fieldtype": "Data",
+   "label": "Order Confirmation No"
+  },
+  {
+   "depends_on": "eval:doc.order_confirmation_no",
+   "fieldname": "order_confirmation_date",
+   "fieldtype": "Data",
+   "label": "Order Confirmation Date"
+  },
+  {
+   "depends_on": "eval:doc.supplier && doc.docstatus===0 && (!(doc.items && doc.items.length) || (doc.items.length==1 && !doc.items[0].item_code))",
+   "description": "Fetch items based on Default Supplier.",
+   "fieldname": "get_items_from_open_material_requests",
+   "fieldtype": "Button",
+   "label": "Get Items from Open Material Requests"
+  },
+  {
+   "fieldname": "column_break_uqnb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date"
+  },
+  {
+   "fieldname": "required_by",
+   "fieldtype": "Date",
+   "label": "Required By"
+  },
+  {
+   "fieldname": "column_break_mdqz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Data",
+   "label": "Company"
+  },
+  {
+   "default": "0",
+   "fieldname": "apply_tax_withholding_amount",
+   "fieldtype": "Check",
+   "label": "Apply Tax Withholding Amount"
+  },
+  {
+   "depends_on": "eval: doc.apply_tds",
+   "fieldname": "tax_withholding_category",
+   "fieldtype": "Data",
+   "label": "Tax Withholding Category"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_subcontracted",
+   "fieldtype": "Check",
+   "label": "Is Subcontracted"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_unit_price_items",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Has Unit Price Items"
+  },
+  {
+   "depends_on": "eval:doc.is_subcontracted",
+   "fieldname": "supplier_warehouse",
+   "fieldtype": "Data",
+   "label": "Supplier Warehouse"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "accounting_dimensions_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting Dimensions"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Data",
+   "label": "Cost Center"
+  },
+  {
+   "fieldname": "column_break_lomz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Data",
+   "label": "Project"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "currency_and_price_list_section",
+   "fieldtype": "Section Break",
+   "label": "Currency and Price List"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency"
+  },
+  {
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Exchange Rate",
+   "precision": "9",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "column_break_mcxc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "price_list",
+   "fieldtype": "Data",
+   "label": "Price List"
+  },
+  {
+   "fieldname": "price_list_currency",
+   "fieldtype": "Data",
+   "label": "Price List Currency",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "price_list_exchange_rate",
+   "fieldtype": "Float",
+   "label": "Price List Exchange Rate",
+   "precision": "9",
+   "print_hide": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "ignore_pricing_rule",
+   "fieldtype": "Check",
+   "label": "Ignore Pricing Rule"
+  },
+  {
+   "fieldname": "section_break_ueiy",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "scan_barcode",
+   "fieldtype": "Data",
+   "label": "Scan Barcode",
+   "options": "Barcode"
+  },
+  {
+   "depends_on": "eval: doc.last_scanned_warehouse",
+   "fieldname": "last_scanned_warehouse",
+   "fieldtype": "Data",
+   "label": "Last Scanned Warehouse"
+  },
+  {
+   "fieldname": "column_break_cwig",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "is_internal_supplier",
+   "fieldname": "set_from_warehouse",
+   "fieldtype": "Data",
+   "ignore_user_permissions": 1,
+   "label": "Set From Warehouse"
+  },
+  {
+   "fieldname": "set_target_warehouse",
+   "fieldtype": "Data",
+   "label": "Set Target Warehouse"
+  },
+  {
+   "fieldname": "section_break_wymg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_quantity",
+   "fieldtype": "Float",
+   "label": "Total Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_net_weight",
+   "fieldtype": "Data",
+   "label": "Total Net Weight",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_xvwk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_company_currency",
+   "fieldtype": "Currency",
+   "label": "Total (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "depends_on": "total_net_weight",
+   "fieldname": "net_total_company_currency",
+   "fieldtype": "Currency",
+   "label": "Net Total (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_hmzy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "total_net_weight",
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "label": "Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_total",
+   "fieldtype": "Currency",
+   "label": "Net Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_withholding_net_total",
+   "fieldtype": "Data",
+   "label": "Tax Withholding Net Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "base_tax_withholding_net_total",
+   "fieldtype": "Currency",
+   "label": "Base Tax Withholding Net Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Data",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "demo PO",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "taxes_and_charges_section",
+   "fieldtype": "Section Break",
+   "label": "Taxes and Charges"
+  },
+  {
+   "fieldname": "tax_category",
+   "fieldtype": "Data",
+   "label": "Tax Category"
+  },
+  {
+   "fieldname": "purchase_taxes_and_charges_template",
+   "fieldtype": "Data",
+   "label": "Purchase Taxes and Charges Template"
+  },
+  {
+   "fieldname": "column_break_rlka",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "shipping_rule",
+   "fieldtype": "Data",
+   "label": "Shipping Rule"
+  },
+  {
+   "fieldname": "column_break_kigj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "incoterm",
+   "fieldtype": "Data",
+   "label": "Incoterm"
+  },
+  {
+   "depends_on": "incoterm",
+   "fieldname": "named_place",
+   "fieldtype": "Data",
+   "label": "Named Place"
+  },
+  {
+   "fieldname": "section_break_hsln",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "taxes_and_charges_added_company_currency",
+   "fieldtype": "Currency",
+   "label": "Taxes and Charges Added (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "taxes_and_charges_deducted_company_currency",
+   "fieldtype": "Data",
+   "label": "Taxes and Charges Deducted (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_taxes_and_charges_company_currency",
+   "fieldtype": "Data",
+   "label": "Total Taxes and Charges (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_cdra",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "taxes_and_charges_added",
+   "fieldtype": "Data",
+   "label": "Taxes and Charges Added",
+   "read_only": 1
+  },
+  {
+   "fieldname": "taxes_and_charges_deducted",
+   "fieldtype": "Currency",
+   "label": "Taxes and Charges Deducted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_taxes_and_charges",
+   "fieldtype": "Data",
+   "label": "Total Taxes and Charges",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_wcnv",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "grand_total_company_currency",
+   "fieldtype": "Currency",
+   "label": "Grand Total (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rounding_adjustment_company_currency",
+   "fieldtype": "Currency",
+   "label": "Rounding Adjustment (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "in_words_company_currency",
+   "fieldtype": "Data",
+   "label": "In Words (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rounded_total_company_currency",
+   "fieldtype": "Data",
+   "label": "Rounded Total (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_gmqr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Grand Total",
+   "options": "currency"
+  },
+  {
+   "depends_on": "eval:!doc.disable_rounded_total",
+   "fieldname": "rounding_adjustment",
+   "fieldtype": "Currency",
+   "label": "Rounding Adjustment",
+   "no_copy": 1,
+   "options": "currency",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "rounded_total",
+   "fieldtype": "Currency",
+   "label": "Rounded Total",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "disable_rounded_total",
+   "fieldtype": "Check",
+   "label": "Disable Rounded Total"
+  },
+  {
+   "fieldname": "in_words",
+   "fieldtype": "Data",
+   "label": "In Words",
+   "read_only": 1
+  },
+  {
+   "fieldname": "advance_paid",
+   "fieldtype": "Currency",
+   "label": "Advance Paid"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_lozx",
+   "fieldtype": "Section Break",
+   "label": "Additional Discount"
+  },
+  {
+   "fieldname": "apply_additional_discount_on",
+   "fieldtype": "Select",
+   "label": "Apply Additional Discount On",
+   "options": "Grand Total\nNet Total"
+  },
+  {
+   "fieldname": "additional_discount_amount_company_currency",
+   "fieldtype": "Data",
+   "label": "Additional Discount Amount (Company Currency)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_cyll",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "additional_discount_percentage",
+   "fieldtype": "Float",
+   "label": "Additional Discount Percentage"
+  },
+  {
+   "fieldname": "additional_discount_amount",
+   "fieldtype": "Currency",
+   "label": "Additional Discount Amount",
+   "options": "currency"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "tax_breakup_section",
+   "fieldtype": "Section Break",
+   "label": "Tax Breakup"
+  },
+  {
+   "fieldname": "taxes_and_charges_calculation",
+   "fieldtype": "Text Editor",
+   "label": "Taxes and Charges Calculation",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier_name",
+   "fieldtype": "Data",
+   "label": "Supplier Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "address__contact_tab",
+   "fieldtype": "Tab Break",
+   "label": "Address  Contact"
+  },
+  {
+   "fieldname": "tab_3_tab",
+   "fieldtype": "Tab Break",
+   "label": "Drop Ship"
+  },
+  {
+   "fieldname": "terms_tab",
+   "fieldtype": "Tab Break",
+   "label": "Terms"
+  },
+  {
+   "fieldname": "tab_5_tab",
+   "fieldtype": "Tab Break",
+   "label": "More Info"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections"
+  },
+  {
+   "fieldname": "order_status_section",
+   "fieldtype": "Section Break",
+   "label": "Order Status"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nDraft\nOn Hold\nTo Receive and Bill\nTo Bill\nTo Receive\nCompleted\nCancelled\nClosed\nDelivered"
+  },
+  {
+   "fieldname": "column_break_bvhx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "_billed",
+   "fieldtype": "Percent",
+   "label": "% Billed"
+  },
+  {
+   "fieldname": "_received",
+   "fieldtype": "Percent",
+   "label": "% Received"
+  },
+  {
+   "fieldname": "printing_setting_section",
+   "fieldtype": "Section Break",
+   "label": "Printing Setting"
+  },
+  {
+   "fieldname": "letter_head",
+   "fieldtype": "Data",
+   "label": "Letter Head"
+  },
+  {
+   "default": "0",
+   "fieldname": "group_same_items",
+   "fieldtype": "Check",
+   "label": "Group same items"
+  },
+  {
+   "fieldname": "column_break_rjdu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "print_heading",
+   "fieldtype": "Data",
+   "label": "Print Heading"
+  },
+  {
+   "fieldname": "print_language",
+   "fieldtype": "Data",
+   "label": "Print Language"
+  },
+  {
+   "fieldname": "auto_repeat_section",
+   "fieldtype": "Section Break",
+   "label": "Auto Repeat"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date"
+  },
+  {
+   "fieldname": "column_break_kadd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auto_repeat",
+   "fieldtype": "Data",
+   "label": "Auto Repeat"
+  },
+  {
+   "fieldname": "update_auto_repeat_reference",
+   "fieldtype": "Button",
+   "label": "Update Auto Repeat Reference"
+  },
+  {
+   "fieldname": "additional_info_section",
+   "fieldtype": "Section Break",
+   "label": "Additional Info"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_internal_supplier",
+   "fieldtype": "Check",
+   "label": "Is Internal Supplier"
+  },
+  {
+   "fieldname": "represents_company",
+   "fieldtype": "Data",
+   "label": "Represents Company"
+  },
+  {
+   "fieldname": "supplier_quotation",
+   "fieldtype": "Data",
+   "label": "Supplier Quotation"
+  },
+  {
+   "fieldname": "column_break_xglr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "party_account_currency",
+   "fieldtype": "Data",
+   "label": "Party Account Currency"
+  },
+  {
+   "fieldname": "inter_company_order_reference",
+   "fieldtype": "Data",
+   "label": "Inter Company Order Reference"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_old_subcontracting_flow",
+   "fieldtype": "Check",
+   "label": "Is Old Subcontracting Flow"
+  },
+  {
+   "fieldname": "payment_terms_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Terms"
+  },
+  {
+   "fieldname": "payment_terms_template",
+   "fieldtype": "Data",
+   "label": "Payment Terms Template"
+  },
+  {
+   "fieldname": "terms_and_conditions_section",
+   "fieldtype": "Section Break",
+   "label": "Terms and Conditions"
+  },
+  {
+   "fieldname": "terms",
+   "fieldtype": "Data",
+   "label": "Terms"
+  },
+  {
+   "fieldname": "terms_and_conditions",
+   "fieldtype": "Text Editor",
+   "label": "Terms and Conditions"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Data",
+   "label": "Customer"
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name"
+  },
+  {
+   "fieldname": "column_break_zvuq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_contact",
+   "fieldtype": "Data",
+   "label": "Customer Contact"
+  },
+  {
+   "fieldname": "customer_mobile_no",
+   "fieldtype": "Small Text",
+   "label": "Customer Mobile No"
+  },
+  {
+   "fieldname": "customer_contact_email",
+   "fieldtype": "Code",
+   "label": "Customer Contact Email"
+  },
+  {
+   "fieldname": "supplier_address_section",
+   "fieldtype": "Section Break",
+   "label": "Supplier Address"
+  },
+  {
+   "fieldname": "supplier_address",
+   "fieldtype": "Data",
+   "label": "Supplier Address"
+  },
+  {
+   "fieldname": "supplier_address_details",
+   "fieldtype": "Small Text",
+   "label": "Supplier Address Details"
+  },
+  {
+   "fieldname": "column_break_cxqe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supplier_contact",
+   "fieldtype": "Data",
+   "label": "Supplier Contact"
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Small Text",
+   "label": "Contact Name"
+  },
+  {
+   "fieldname": "contact_mobile_no",
+   "fieldtype": "Small Text",
+   "label": "Contact Mobile No"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Small Text",
+   "label": "Contact Email"
+  },
+  {
+   "fieldname": "shipping_address_section",
+   "fieldtype": "Section Break",
+   "label": "Shipping Address"
+  },
+  {
+   "fieldname": "dispatch_address",
+   "fieldtype": "Data",
+   "label": "Dispatch Address"
+  },
+  {
+   "fieldname": "dispatch_address_details",
+   "fieldtype": "Text Editor",
+   "label": "Dispatch Address Details"
+  },
+  {
+   "fieldname": "column_break_qadf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "shipping_address",
+   "fieldtype": "Data",
+   "label": "Shipping Address"
+  },
+  {
+   "fieldname": "shipping_address_details",
+   "fieldtype": "Small Text",
+   "label": "Shipping Address Details"
+  },
+  {
+   "fieldname": "company_billing_address_section",
+   "fieldtype": "Section Break",
+   "label": "Company Billing Address"
+  },
+  {
+   "fieldname": "company_billing_address",
+   "fieldtype": "Data",
+   "label": "Company Billing Address"
+  },
+  {
+   "fieldname": "column_break_kgqq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_address_details",
+   "fieldtype": "Small Text",
+   "label": "Billing Address Details"
+  },
+  {
+   "fieldname": "pricing_rules_section",
+   "fieldtype": "Section Break",
+   "label": "Pricing Rules"
+  },
+  {
+   "fieldname": "purchase_order_pricing_rule",
+   "fieldtype": "Table",
+   "label": "Purchase Order Pricing Rule",
+   "options": "Pricing Rule Details"
+  },
+  {
+   "fieldname": "section_break_tzpt",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "PO items"
+  },
+  {
+   "fieldname": "raw_materials_supplied_section",
+   "fieldtype": "Section Break",
+   "label": "Raw Materials Supplied"
+  },
+  {
+   "depends_on": "supplied_items",
+   "fieldname": "set_reserve_warehouse",
+   "fieldtype": "Data",
+   "label": "Set Reserve Warehouse"
+  },
+  {
+   "fieldname": "supplied_items",
+   "fieldtype": "Table",
+   "label": "Supplied Items",
+   "no_copy": 1,
+   "options": "PO Item Supplied",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_yguh",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "purchase_taxes_and_charges",
+   "fieldtype": "Table",
+   "label": "Purchase Taxes and Charges",
+   "options": "Purchase Taxes - Charges"
+  },
+  {
+   "fieldname": "payment_schedule",
+   "fieldtype": "Table",
+   "label": "Payment Schedule",
+   "options": "Payment Schedule duplicate"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-02-18 18:12:39.513984",
+ "modified_by": "Administrator",
+ "module": "Inventory Management",
+ "name": "demo PO",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Assistant",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Supervisor",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "General Manager",
+   "share": 1
+  }
+ ],
+ "quick_entry": 1,
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
